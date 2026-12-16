@@ -7,8 +7,10 @@
   },
   "dependencies": {
     "@elysia/cron": "^1.4.2",
+    "@elysia/openapi": "^1.4.17",
     "@elysiajs/cors": "^1.4.3",
     "@google/genai": "^3.10.0",
+    "@qdrant/js-client-rest": "^1.20.0",
     "dotenv": "^18.0.10",
     "elysia": "latest",
     "onnxruntime-node": "^1.31.1",

@@ -2,7 +2,7 @@
 
 secret/.env
 .env
-models/
+models/siglip2-onnx
 logs/
 
 # dependencies

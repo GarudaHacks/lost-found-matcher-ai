@@ -8,5 +8,9 @@ matchesRoutes.get("/", async ({ query, status }) => {
         message: "matches"
     });
 }, {
-    auth: true
+    auth: true,
+    detail: {
+        tags: ["Matches"],
+        description: "Get list of matches."
+    }
 });

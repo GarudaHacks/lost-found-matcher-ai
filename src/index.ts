@@ -3,6 +3,7 @@ import { Elysia } from "elysia";
 import { getIPFromHeaders } from "./modules/ip";
 import cron from "@elysia/cron";
 import { matchesRoutes, reportsRoutes } from "./routes";
+import openapi from "@elysia/openapi";
 
 config({ path: "secret/.env" });
 
@@ -12,6 +13,8 @@ if (!port) {
 }
 
 // TODO: qdrant check
+
+
 
 const app = new Elysia({ prefix: "/api" })
   .state("ip", "")
@@ -31,6 +34,39 @@ const app = new Elysia({ prefix: "/api" })
   }))
   .use(matchesRoutes)
   .use(reportsRoutes);
+
+if (process.env.ENVIRONMENT == "development")
+  app.use(openapi({
+    documentation: {
+      info: {
+        title: "Lost & Found AI",
+        description: "Lost & Found AI API",
+        version: "1.0.0",
+        contact: {
+          name: "Hafidz Muhammad Rizky",
+          url: "https://arcanius.id",
+        }
+      },
+      tags: [
+        {
+          name: "Matches",
+          description: "To interact with matches",
+        },
+        {
+          name: "Reports",
+          description: "To interact with reports",
+        },
+      ],
+    },
+    scalar: {
+      theme: "light",
+      spec: {
+        layout: "stacked",
+        hideModels: true,
+        hideServers: true,
+      },
+    }
+  }));
 
 app.listen(port, () => {
   console.log(`🦊 | ElysiaJS - Lost & Found AI API started - Running on ${app.server?.hostname}:${app.server?.port}`);

@@ -1,18 +1,15 @@
 import { QdrantClient } from "@qdrant/js-client-rest";
-import { config } from "dotenv";
-config({ path: "secret/.env" });
+import { env } from "../env";
 
-const QDRANT_API_KEY = process.env.QDRANT_API_KEY;
-const QDRANT_BASE_URL = process.env.QDRANT_BASE_URL;
-const COLLECTION_NAME = process.env.QDRANT_COLLECTION_NAME;
-
-if (!QDRANT_BASE_URL || !QDRANT_API_KEY || !COLLECTION_NAME) {
-    throw new Error("Missing QDRANT_BASE_URL or QDRANT_API_KEY or COLLECTION_NAME");
-}
+export const COLLECTION_NAME = env.QDRANT_COLLECTION_NAME;
+export const DENSE_VECTOR_NAME = env.QDRANT_DENSE_VECTOR_NAME;
+export const SIGLIP2_VECTOR_NAME = "siglip2";
+export const ATTRIBUTE_VECTOR_NAME = "attribute_text";
+export const VECTOR_DIMENSION = 768;
 
 export const qdrant = new QdrantClient({
-    url: QDRANT_BASE_URL,
-    apiKey: QDRANT_API_KEY,
+    url: env.QDRANT_BASE_URL,
+    apiKey: env.QDRANT_API_KEY,
+    timeout: 30_000,
+    checkCompatibility: false,
 });
-
-export { COLLECTION_NAME };

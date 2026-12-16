@@ -1,0 +1,21 @@
+{
+  "name": "elysia",
+  "version": "1.0.50",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "@elysia/cron": "^1.4.2",
+    "@elysiajs/cors": "^1.4.3",
+    "@google/genai": "^3.10.0",
+    "dotenv": "^18.0.10",
+    "elysia": "latest",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  },
+  "module": "src/index.js"
+}

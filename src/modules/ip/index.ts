@@ -38,3 +38,9 @@ export async function getIPFromHeaders(headers: Headers): Promise<string | null>
     }
     return null
 }
+
+export function normalizeClientIp(rawIp: string | null | undefined): string {
+    if (!rawIp) return "unknown";
+    const first = rawIp.split(",")[0]?.trim();
+    return first || "unknown";
+}

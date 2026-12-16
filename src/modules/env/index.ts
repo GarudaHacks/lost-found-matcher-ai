@@ -38,6 +38,8 @@ export const env = {
     CF_R2_S3_SECRET_ACCESS_KEY: requireEnv("CF_R2_S3_SECRET_ACCESS_KEY"),
 
     OVERRIDE_API_KEY: requireEnv("OVERRIDE_API_KEY"),
+    AUTH_MAX_FAILED_PER_HOUR: Math.max(1, Number(process.env.AUTH_MAX_FAILED_PER_HOUR?.trim() || "10") || 10),
+    AUTH_RATE_LIMIT_WINDOW_MS: Math.max(1000, Number(process.env.AUTH_RATE_LIMIT_WINDOW_MS?.trim() || "3600000") || 3_600_000),
 
     ONNX_EXECUTION_PROVIDER: (process.env.ONNX_EXECUTION_PROVIDER?.trim() || "auto").toLowerCase(),
     LOCAL_MODELS_DIR: process.env.LOCAL_MODELS_DIR?.trim() || "models",

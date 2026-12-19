@@ -2,19 +2,23 @@ import { config } from "dotenv";
 import { Elysia } from "elysia";
 import { getIPFromHeaders } from "./modules/ip";
 import cron from "@elysia/cron";
-import { matchesRoutes, reportsRoutes } from "./routes";
+import { healthRoutes, matchesRoutes, reportsRoutes } from "./routes";
 import openapi from "@elysia/openapi";
+import { runMigrations } from "./modules/db";
+import { ensureQdrantCollection } from "./modules/qdrant";
+import { warmUpVisionModels } from "./modules/vision";
 
-config({ path: "secret/.env" });
+import { env } from "./modules/env";
+import { runBatchPipelineCron, runQdrantKeepAliveCron } from "./modules/matcher";
 
-const port = process.env.API_PORT;
-if (!port) {
-  throw new Error("API_PORT is not defined :c");
+let startupItemsIsStarted = false;
+export async function startupItems(): Promise<void> {
+  if (startupItemsIsStarted) return;
+  await runMigrations();
+  await ensureQdrantCollection();
+  await warmUpVisionModels();
+  startupItemsIsStarted = true;
 }
-
-// TODO: qdrant check
-
-
 
 const app = new Elysia({ prefix: "/api" })
   .state("ip", "")
@@ -26,14 +30,22 @@ const app = new Elysia({ prefix: "/api" })
     }
   })
   .use(cron({
-    name: 'cron-i-stole-from-sideprojects',
-    pattern: '0 */15 * * *',
+    name: 'batch-pipeline-15m',
+    pattern: "*/15 * * * *",
     async run() {
-
+      await runBatchPipelineCron();
     }
   }))
-  .use(matchesRoutes)
-  .use(reportsRoutes);
+  .use(cron({
+    name: 'qdrant-keep-alive',
+    pattern: "0 3 * * *",
+    async run() {
+      await runQdrantKeepAliveCron();
+    }
+  }))
+  .use(healthRoutes)
+  .use(reportsRoutes)
+  .use(matchesRoutes);
 
 if (process.env.ENVIRONMENT == "development")
   app.use(openapi({
@@ -68,7 +80,17 @@ if (process.env.ENVIRONMENT == "development")
     }
   }));
 
-app.listen(port, () => {
-  console.log(`🦊 | ElysiaJS - Lost & Found AI API started - Running on ${app.server?.hostname}:${app.server?.port}`);
-  console.log(`🚪 | Total Endpoint(s): ${app.routes.length}`);
+
+async function start() {
+  await startupItems();
+
+  app.listen(env.API_PORT, () => {
+    console.log(`🦊 | ElysiaJS - Lost & Found AI API started - Running on ${app.server?.hostname}:${app.server?.port}`);
+    console.log(`🚪 | Total Endpoint(s): ${app.routes.length}`);
+  })
+}
+
+start().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });

@@ -1,4 +1,5 @@
-import { reportsRoutes } from "./reports";
+import { healthRoutes } from "./health";
 import { matchesRoutes } from "./matches";
+import { reportsRoutes } from "./reports";
 
-export { reportsRoutes, matchesRoutes };
+export { healthRoutes, matchesRoutes, reportsRoutes };

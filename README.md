@@ -2,6 +2,8 @@
 
 To help match lost and found items so humans can reunite with their items without too much stress. Built with love and experience from organising events of ~600+ people, which makes a lost item a logistical nightmare. 
 
+This lost and found matcher is trusted to be [Garuda Hacks](https://github.com/garudahacks)' matching system for their next hackathon, at Garuda Hacks 8.0. 
+
 ## How does it work? 
 ### Stage 1: Local Pass
 Preprocessing on the image will be done in this stage to give it a better chance of being recognised, with auto-rotating based on the EXIF data, computing dHash for comparison, and uploading the picture to S3 storage. 

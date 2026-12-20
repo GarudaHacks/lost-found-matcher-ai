@@ -2,15 +2,19 @@ import { GoogleGenAI } from "@google/genai";
 import { env } from "../env";
 
 export const aiV1 = new GoogleGenAI({
-    apiKey: env.GOOGLE_AI_APIKEY,
+    vertexai: true,
+    project: "garuda-hacks-6-0",
+    location: "global",
     httpOptions: {
         timeout: 900_000,
     },
 });
 
 export const aiBeta = new GoogleGenAI({
-    apiKey: env.GOOGLE_AI_APIKEY,
-    apiVersion: "v1beta",
+    vertexai: true,
+    project: "garuda-hacks-6-0",
+    location: "global",
+    apiVersion: "v1beta1",
     httpOptions: {
         timeout: 120_000,
     },
